@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const swatches = [
+  { name: 'Canvas', token: '--bg' },
+  { name: 'Surface', token: '--surface' },
+  { name: 'Elevated', token: '--elevated' },
+  { name: 'Ink', token: '--fg' },
+  { name: 'Muted', token: '--muted' },
+  { name: 'Line', token: '--line' },
+  { name: 'Accent', token: '--accent' },
+  { name: 'Accent soft', token: '--accent-soft' },
+];
+---
+
+<BaseLayout title="Styleguide" noindex personSchema={false}>
+  <section class="container-page py-16">
+    <p class="eyebrow">Internal · Phase 0</p>
+    <h1 class="display mt-4">Design tokens</h1>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+      This page exists to review the foundation before content goes in. Toggle the theme in the header
+      to check both palettes. It is marked <code class="font-mono text-accent">noindex</code> and will be
+      removed before launch.
+    </p>
+
+    <h2 class="mt-14 font-display text-2xl font-semibold">Palette</h2>
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {swatches.map((swatch) => (
+        <div class="card overflow-hidden">
+          <div class="h-20 border-b border-line" style={`background: var(${swatch.token})`}></div>
+          <div class="p-3">
+            <p class="text-sm font-medium">{swatch.name}</p>
+            <p class="mt-0.5 font-mono text-[10px] text-muted">{swatch.token}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="mt-14 font-display text-2xl font-semibold">Type</h2>
+    <div class="mt-5 space-y-8">
+      <div class="card p-6">
+        <p class="eyebrow">Display · Sora</p>
+        <p class="display mt-3">Fast when the load arrives.</p>
+      </div>
+      <div class="card space-y-4 p-6">
+        <p class="eyebrow">Body · Inter</p>
+        <h3 class="font-display text-2xl font-semibold">Heading level three</h3>
+        <p class="max-w-2xl text-base leading-relaxed text-muted">
+          Body copy runs at a comfortable measure with generous line height. Muted text is used for
+          supporting detail, never for the main message.
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Mono label · JetBrains Mono</p>
+      </div>
+    </div>
+
+    <h2 class="mt-14 font-display text-2xl font-semibold">Components</h2>
+    <div class="mt-5 grid gap-4 lg:grid-cols-2">
+      <div class="card p-6">
+        <p class="eyebrow">Buttons</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-primary">Primary action</button>
+          <button type="button" class="btn btn-ghost">Secondary action</button>
+        </div>
+        <p class="mt-4 text-xs text-muted">Both are 46px tall, keyboard-focusable, with a visible gold focus ring.</p>
+      </div>
+
+      <div class="card p-6">
+        <p class="eyebrow">Form field</p>
+        <label for="demo-email" class="mt-4 block text-sm font-medium">Email address</label>
+        <input
+          id="demo-email"
+          type="email"
+          placeholder="you@company.com"
+          class="mt-2 h-11 w-full rounded-lg border border-line bg-canvas px-3 text-sm text-ink placeholder:text-muted/70"
+        />
+        <p class="mt-2 text-xs text-muted">Labels are always visible; placeholders are never the only label.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

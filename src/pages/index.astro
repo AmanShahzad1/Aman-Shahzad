@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const stats = [
+  { value: '4', label: 'Engineers led' },
+  { value: '1M+', label: 'Monthly users supported' },
+  { value: '20k', label: 'Concurrent requests' },
+  { value: '90+', label: 'Core Web Vitals' },
+];
+
+const work = [
+  {
+    index: '01',
+    kind: 'Client platform',
+    title: 'Contract Management Platform',
+    description:
+      'A contract lifecycle system for a US-based medical-insurance provider. Edge-rendered, audit-heavy, and engineered to stay quick while a million people use it.',
+    tags: ['Cloudflare Workers', 'D1', 'R2', 'Next.js'],
+    href: null,
+  },
+  {
+    index: '02',
+    kind: 'Final year project',
+    title: 'IELTS Mastery',
+    description:
+      'An AI-powered IELTS preparation platform with tutor-like evaluation for writing and speaking, plus personalised study plans.',
+    tags: ['Next.js', 'Node.js', 'LLaMA'],
+    href: 'https://github.com/AmanShahzad1/ieltsmastery-main',
+  },
+  {
+    index: '03',
+    kind: 'Applied AI',
+    title: 'Clinical Diagnosis RAG',
+    description:
+      'A retrieval-augmented chatbot that reads clinical documents and answers with context-aware, source-grounded responses.',
+    tags: ['LangChain', 'FAISS', 'LLaMA-3'],
+    href: 'https://github.com/AmanShahzad1/Clinical_Diagnosis_RAG',
+  },
+];
+
+const roles = [
+  {
+    company: 'Musketeers Tech',
+    role: 'Full Stack Developer',
+    period: '09/2025 — Present',
+    location: 'Lahore',
+    points: [
+      'Leading four engineers on a contract-management platform for a US medical-insurance client.',
+      'Built an edge stack on Cloudflare Pages, Workers, D1 and R2 with 90+ across all Core Web Vitals.',
+      'Architected an ingestion API handling 20,000 concurrent requests for a platform serving 1M+ monthly users.',
+      'Ran an eight-week internship programme mentoring junior full-stack developers.',
+    ],
+  },
+  {
+    company: 'CoreX Tech',
+    role: 'Software Engineer',
+    period: '06/2025 — 09/2025',
+    location: 'Faisalabad',
+    points: [
+      'Delivered a full-stack CRM tailored to a Saudi Arabian client’s customer-relations pipeline.',
+      'Worked across teams on debugging, code review and production releases.',
+    ],
+  },
+  {
+    company: 'Shopilam',
+    role: 'MERN Stack Intern',
+    period: '06/2024 — 11/2024',
+    location: 'Faisalabad',
+    points: [
+      'Built responsive interfaces and optimised REST APIs across MERN applications.',
+      'Took part in code review and debugging within an agile delivery cycle.',
+    ],
+  },
+];
+
+const capabilities = [
+  {
+    title: 'Frontend engineering',
+    body: 'React and Next.js interfaces that are fast by default — accessible, keyboard-complete, and measured against Core Web Vitals.',
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'Backend & APIs',
+    body: 'REST services and data models that hold shape under real load, with the boring reliability production actually needs.',
+    items: ['Node.js', 'Express', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    title: 'Edge & delivery',
+    body: 'Deployments on Cloudflare’s edge, with caching, batching and infrastructure that stays cheap as traffic grows.',
+    items: ['Workers', 'D1', 'R2', 'CI/CD'],
+  },
+  {
+    title: 'Applied AI',
+    body: 'LLM features that solve a specific problem — retrieval, evaluation, and workflow automation, not demos.',
+    items: ['LLMs', 'RAG', 'LangChain', 'n8n'],
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="grid-bg absolute inset-0"></div>
+      <div class="glow-gold absolute left-1/2 top-[-22rem] h-[44rem] w-[44rem] -translate-x-1/2 rounded-full"></div>
+    </div>
+
+    <div class="container-page pb-20 pt-16 sm:pt-24 lg:pb-28 lg:pt-28">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-14">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5">
+            <span class="relative flex size-1.5">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60"></span>
+              <span class="relative inline-flex size-1.5 rounded-full bg-accent"></span>
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              {site.location.city}, {site.location.country} · {site.availability.join(' · ')}
+            </span>
+          </p>
+
+          <h1 class="display mt-7">
+            I build web systems that stay <span class="text-accent">fast</span> when the load arrives.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            I’m <span class="font-medium text-ink">{site.name}</span>, a full-stack developer in {site.location.city}.
+            I lead a team of four at Musketeers Tech, building a contract-management platform for a US
+            medical-insurance client on Cloudflare’s edge — and wiring in AI where it earns its place.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href={site.cv} target="_blank" rel="noopener" class="btn btn-primary">
+              Download CV
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Let’s talk</a>
+          </div>
+        </div>
+
+        <aside class="card relative overflow-hidden p-6">
+          <div class="glow-gold pointer-events-none absolute -right-20 -top-20 size-64 rounded-full" aria-hidden="true"></div>
+          <p class="eyebrow">Snapshot</p>
+          <dl class="relative mt-5 space-y-4 text-sm">
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Now</dt>
+              <dd class="mt-1 leading-relaxed">
+                Leading a four-engineer team on a contract-management platform for a US
+                medical-insurance client.
+              </dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Focus</dt>
+              <dd class="mt-1 leading-relaxed">Edge platforms, TypeScript, and applied AI that ships.</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Previously</dt>
+              <dd class="mt-1 leading-relaxed">CoreX Tech · Shopilam</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Education</dt>
+              <dd class="mt-1 leading-relaxed">FAST NUCES — BS Computer Science, 2025</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+        {stats.map((stat) => (
+          <div class="bg-surface p-5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{stat.label}</dt>
+            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="border-t border-line bg-canvas py-20 lg:py-24">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Systems, not screenshots.
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-muted">
+          Three builds that show the range: production client work, an AI product, and a retrieval system.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {work.map((item) => (
+          <article class="card group flex flex-col overflow-hidden transition-colors hover:border-accent/40">
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-elevated">
+              <div class="grid-bg absolute inset-0 opacity-70"></div>
+              <div class="glow-gold absolute inset-0 opacity-70"></div>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-9 right-1 select-none font-display text-[8.5rem] font-bold leading-none tracking-tighter text-accent/[0.12]"
+              >
+                {item.index}
+              </span>
+              <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{item.kind}</span>
+                <span class="size-1.5 rounded-full bg-accent/50" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-semibold tracking-tight">{item.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.description}</p>
+
+              <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+                {item.tags.map((tag) => (
+                  <li class="rounded-md border border-line bg-elevated px-2 py-1 font-mono text-[10px] tracking-wide text-muted">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+                >
+                  View on GitHub
+                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17 17 7m0 0H8m9 0v9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              ) : (
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Client work · NDA</p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About + experience -->
+  <section id="about" class="border-t border-line bg-surface/30 py-20 lg:py-24">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <p class="eyebrow">About</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          Full-stack, end to end.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          I work across the whole path — interface, API, data, and the infrastructure underneath. Most of
+          my recent work lives at the edge, where performance and cost are decided by architecture rather
+          than by a plugin.
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Before that I built a CRM for a Saudi client, shipped MERN products, and spent a lot of time
+          making retrieval and LLM features behave predictably.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted">BS Computer Science</span>
+          <span class="rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted">FAST NUCES · 2025</span>
+          <span class="rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted">CGPA 3.49</span>
+        </div>
+      </div>
+
+      <ol class="relative space-y-8 border-l border-line pl-6">
+        {roles.map((job) => (
+          <li class="relative">
+            <span class="absolute -left-[1.9rem] top-1.5 size-2.5 rounded-full border-2 border-canvas bg-accent" aria-hidden="true"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="font-display text-base font-semibold tracking-tight">
+                {job.role} <span class="text-muted">·</span> <span class="text-accent">{job.company}</span>
+              </h3>
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{job.period}</p>
+            </div>
+            <p class="mt-0.5 text-xs text-muted">{job.location}</p>
+            <ul class="mt-3 space-y-2">
+              {job.points.map((point) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-muted">
+                  <span class="mt-[0.55rem] size-1 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="border-t border-line py-20 lg:py-24">
+    <div class="container-page">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+        One engineer across the whole stack.
+      </h2>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        {capabilities.map((item) => (
+          <div class="card p-6 transition-colors hover:border-accent/40">
+            <h3 class="font-display text-base font-semibold tracking-tight">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={`${item.title} tools`}>
+              {item.items.map((tool) => (
+                <li class="rounded-md border border-line bg-elevated px-2 py-1 font-mono text-[10px] tracking-wide text-muted">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line bg-surface/30 py-20 lg:py-28">
+    <div class="container-page">
+      <div class="relative overflow-hidden rounded-2xl border border-line bg-surface p-8 sm:p-12">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div class="glow-gold absolute -right-24 -top-24 size-[28rem] rounded-full"></div>
+        </div>
+
+        <div class="relative max-w-2xl">
+          <p class="eyebrow">Contact</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Let’s build something that holds.
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            Open to full-time remote roles and a small number of freelance projects. I reply to every
+            message personally.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={`mailto:${site.email}`} class="btn btn-primary">
+              {site.email}
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 6h16v12H4z" stroke-linejoin="round" />
+                <path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href={site.cv} target="_blank" rel="noopener" class="btn btn-ghost">Download CV</a>
+          </div>
+
+          <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            {site.location.city}, {site.location.country} · {site.location.timezone} · {site.availability.join(' · ')}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
